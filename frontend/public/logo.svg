@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="200" height="200" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Circular background -->
+  <circle cx="100" cy="100" r="95" fill="white" stroke="#1E40AF" stroke-width="3"/>
+  
+  <!-- Outer gradient circle -->
+  <defs>
+    <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#22C55E;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#10B981;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#0369A1;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Main orbit circle -->
+  <circle cx="100" cy="100" r="70" fill="none" stroke="url(#grad1)" stroke-width="4" opacity="0.3" transform="rotate(-45 100 100)"/>
+  
+  <!-- Secondary orbit -->
+  <circle cx="100" cy="100" r="55" fill="none" stroke="url(#grad1)" stroke-width="2" opacity="0.4" transform="rotate(45 100 100)"/>
+  
+  <!-- Center hub -->
+  <circle cx="100" cy="100" r="18" fill="url(#grad1)"/>
+  
+  <!-- Connection points - nodes -->
+  <circle cx="100" cy="60" r="8" fill="#22C55E"/>
+  <circle cx="135" cy="80" r="8" fill="#10B981"/>
+  <circle cx="135" cy="120" r="8" fill="#0369A1"/>
+  <circle cx="100" cy="140" r="8" fill="#06B6D4"/>
+  <circle cx="65" cy="120" r="8" fill="#8B5CF6"/>
+  <circle cx="65" cy="80" r="8" fill="#EC4899"/>
+  
+  <!-- Connection lines -->
+  <line x1="100" y1="100" x2="100" y2="60" stroke="#22C55E" stroke-width="2" opacity="0.6"/>
+  <line x1="100" y1="100" x2="135" y2="80" stroke="#10B981" stroke-width="2" opacity="0.6"/>
+  <line x1="100" y1="100" x2="135" y2="120" stroke="#0369A1" stroke-width="2" opacity="0.6"/>
+  <line x1="100" y1="100" x2="100" y2="140" stroke="#06B6D4" stroke-width="2" opacity="0.6"/>
+  <line x1="100" y1="100" x2="65" y2="120" stroke="#8B5CF6" stroke-width="2" opacity="0.6"/>
+  <line x1="100" y1="100" x2="65" y2="80" stroke="#EC4899" stroke-width="2" opacity="0.6"/>
+  
+  <!-- 971 Text -->
+  <text x="100" y="175" font-family="Arial, sans-serif" font-size="24" font-weight="bold" text-anchor="middle" fill="#0369A1">971</text>
+</svg>
