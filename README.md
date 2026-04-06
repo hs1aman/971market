@@ -20,7 +20,7 @@ A professional, full-stack classified ads and services platform for the UAE with
 - **Database**: MongoDB + Mongoose
 - **Authentication**: Phone OTP + JWT
 - **Security**: Device fingerprinting, rate limiting, CORS
-- **Deployment**: Cloudflare Pages (Frontend) + Cloudflare Workers (Backend)
+- **Deployment**: Cloudflare Pages (Frontend) + Node.js hosting or Cloudflare-compatible backend
 
 ## 📋 Requirements
 
@@ -171,12 +171,12 @@ npm run build
 # Deploy dist folder to Cloudflare Pages
 ```
 
-### Backend (Cloudflare Workers or Node hosting)
+### Backend (Node hosting or Cloudflare-compatible backend)
 
 ```bash
 cd backend
 npm run build
-# Deploy dist folder to Cloudflare Workers or traditional hosting
+# Deploy backend to a Node host such as Railway, Render, or DigitalOcean
 ```
 
 ### Environment Variables for Production

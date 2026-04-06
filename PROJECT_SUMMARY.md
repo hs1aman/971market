@@ -40,7 +40,7 @@
 ✅ ملف ALL_LINKS.md (قائمة كاملة)
 ✅ تكوين Next.js محسّن
 ✅ تكوين Tailwind CSS
-✅ wrangler.toml للـ Cloudflare Workers
+✅ wrangler.toml موجود كمرجع
 
 ---
 

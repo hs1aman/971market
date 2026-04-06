@@ -1,6 +1,11 @@
 name = "971market-api"
-main = "src/index.ts"
-compatibility_date = "2024-04-05"
+main = "dist/server.js"
+compatibility_date = "2026-04-05"
+
+# NOTE: The backend is currently built with Node.js + Express.
+# This backend is not directly compatible with Cloudflare Workers until
+# it is rewritten to a Worker-compatible runtime.
+# Use Railway, Render, or another Node host for production backend deployment.
 
 # Cloudflare Pages Functions
 [build]
@@ -13,17 +18,3 @@ vars = { ENVIRONMENT = "production" }
 
 [env.staging]
 vars = { ENVIRONMENT = "staging" }
-
-# KV Namespaces (for caching)
-[[kv_namespaces]]
-binding = "CACHE"
-id = "your-kv-namespace-id"
-
-# Durable Objects (for real-time features - optional)
-[[durable_objects.bindings]]
-name = "COUNTER"
-class_name = "Counter"
-
-# Analytics
-[analytics]
-enabled = true

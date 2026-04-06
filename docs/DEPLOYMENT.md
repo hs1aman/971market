@@ -41,38 +41,9 @@
 
 ### Backend Deployment
 
-#### Option 1: Cloudflare Workers
+#### Recommended: Traditional Node.js Hosting
 
-1. **Install Wrangler**
-   ```bash
-   npm install -g wrangler
-   ```
-
-2. **Configure wrangler.toml**
-   ```toml
-   name = "971-market-api"
-   main = "dist/server.js"
-   compatibility_date = "2024-01-01"
-   
-   [env.production]
-   routes = [
-     { pattern = "api.971market.com/*", zone_name = "971market.com" }
-   ]
-   
-   [[env.production.vars]]
-   MONGODB_URI = "mongodb+srv://..."
-   NODE_ENV = "production"
-   # Add other environment variables
-   ```
-
-3. **Deploy to Workers**
-   ```bash
-   cd backend
-   npm run build
-   wrangler deploy --env production
-   ```
-
-#### Option 2: Traditional Node.js Hosting
+The backend is built with Node.js + Express and should be deployed with a Node host such as Railway, Render, or DigitalOcean. Cloudflare Workers are only an option after rewriting the backend to a Worker-compatible runtime.
 
 You can use platforms like:
 - Heroku

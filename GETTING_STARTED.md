@@ -142,7 +142,7 @@ backend/
 
 When ready for production, see [DEPLOYMENT.md](docs/DEPLOYMENT.md) for:
 - Cloudflare Pages (frontend)
-- Cloudflare Workers or Node hosting (backend)
+- Node hosting (backend)
 - MongoDB Atlas setup
 - Production environment variables
 
