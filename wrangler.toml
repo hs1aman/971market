@@ -1,20 +1,17 @@
-name = "971market-api"
-main = "dist/server.js"
+name = "971market"
 compatibility_date = "2026-04-05"
 
-# NOTE: The backend is currently built with Node.js + Express.
-# This backend is not directly compatible with Cloudflare Workers until
-# it is rewritten to a Worker-compatible runtime.
-# Use Railway, Render, or another Node host for production backend deployment.
-
-# Cloudflare Pages Functions
+# Cloudflare Pages configuration
 [build]
-command = "npm run build"
-cwd = "./backend"
+command = "cd frontend && npm run build"
+cwd = "."
 
 # Environment
 [env.production]
 vars = { ENVIRONMENT = "production" }
 
-[env.staging]
-vars = { ENVIRONMENT = "staging" }
+[env.production.vars]
+NEXT_PUBLIC_API_URL = "https://971market-production.up.railway.app/api"
+NEXT_PUBLIC_SUPPORT_PHONE = "+971543116851"
+NEXT_PUBLIC_SUPPORT_WHATSAPP = "971543116851"
+NEXT_PUBLIC_SITE_URL = "https://971market.pages.dev"
