@@ -25,6 +25,9 @@ app.use(express.json({ limit: '50mb' }));
 app.use(express.urlencoded({ limit: '50mb', extended: true }));
 app.use(cookieParser());
 
+// Serve static files
+app.use('/uploads', express.static('uploads'));
+
 // Rate limiting
 app.use('/api/', apiLimiter);
 
@@ -35,6 +38,9 @@ app.use('/api/codes', accessCodeRoutes);
 
 // Health check
 app.get('/health', (req: Request, res: Response) => {
+  res.json({ status: 'ok', timestamp: new Date() });
+});
+app.get('/api/health', (req: Request, res: Response) => {
   res.json({ status: 'ok', timestamp: new Date() });
 });
 

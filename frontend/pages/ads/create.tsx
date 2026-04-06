@@ -1,6 +1,7 @@
 // pages/ads/create.tsx
 import React, { useState } from 'react';
 import { useRouter } from 'next/router';
+import Image from 'next/image';
 import apiClient from '../../lib/api';
 import toast from 'react-hot-toast';
 
@@ -9,6 +10,7 @@ export default function CreateAdPage() {
   const [formData, setFormData] = useState({
     title: '',
     description: '',
+    category: '',
     price: '',
     priceOnRequest: false,
     location: '',
@@ -17,6 +19,38 @@ export default function CreateAdPage() {
     images: [] as string[],
   });
   const [loading, setLoading] = useState(false);
+  const [uploadingImages, setUploadingImages] = useState(false);
+
+  const handleImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const files = e.target.files;
+    if (!files || files.length === 0) return;
+
+    setUploadingImages(true);
+    const formDataUpload = new FormData();
+    Array.from(files).forEach(file => {
+      formDataUpload.append('images', file);
+    });
+
+    try {
+      const token = localStorage.getItem('authToken');
+      const response = await apiClient.post('/ads/upload', formDataUpload, {
+        headers: { 
+          Authorization: `Bearer ${token}`,
+          'Content-Type': 'multipart/form-data',
+        },
+      });
+
+      setFormData(prev => ({
+        ...prev,
+        images: [...prev.images, ...response.data.urls],
+      }));
+      toast.success('تم رفع الصور بنجاح');
+    } catch {
+      toast.error('فشل في رفع الصور');
+    } finally {
+      setUploadingImages(false);
+    }
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -34,9 +68,10 @@ export default function CreateAdPage() {
       });
 
       toast.success('تم نشر الإعلان بنجاح');
-      router.push('/dashboard');
-    } catch (error: any) {
-      toast.error(error.response?.data?.error || 'خطأ في نشر الإعلان');
+      router.push('/ads');
+    } catch (error) {
+      const message = error instanceof Error ? error.message : 'خطأ في نشر الإعلان';
+      toast.error(message);
     } finally {
       setLoading(false);
     }
@@ -46,7 +81,7 @@ export default function CreateAdPage() {
     const { name, value, type } = e.target;
     setFormData((prev) => ({
       ...prev,
-      [name]: type === 'checkbox' ? (e.target as any).checked : value,
+      [name]: type === 'checkbox' ? (e.target as HTMLInputElement).checked : value,
     }));
   };
 
@@ -77,6 +112,43 @@ export default function CreateAdPage() {
               placeholder="اشرح تفاصيل منتجك أو خدمتك"
               required
             />
+          </div>
+
+          <div className="form-group">
+            <label>الفئة</label>
+            <select
+              name="category"
+              value={formData.category}
+              onChange={handleInputChange}
+              required
+            >
+              <option value="">اختر الفئة</option>
+              <option value="سيارات">سيارات</option>
+              <option value="عقارات">عقارات</option>
+              <option value="إلكترونيات">إلكترونيات</option>
+              <option value="ملابس">ملابس</option>
+              <option value="خدمات">خدمات</option>
+            </select>
+          </div>
+
+          <div className="form-group">
+            <label>الصور (حتى 4 صور)</label>
+            <input
+              type="file"
+              multiple
+              accept="image/*"
+              onChange={handleImageUpload}
+              disabled={uploadingImages || formData.images.length >= 4}
+              className="w-full p-2 border rounded"
+            />
+            {uploadingImages && <p className="text-sm text-blue-600 mt-1">جاري رفع الصور...</p>}
+            {formData.images.length > 0 && (
+              <div className="mt-2 grid grid-cols-2 gap-2">
+                {formData.images.map((url, index) => (
+                  <Image key={index} src={url} alt={`صورة ${index + 1}`} width={200} height={80} className="w-full h-20 object-cover rounded" />
+                ))}
+              </div>
+            )}
           </div>
 
           <div className="form-group">

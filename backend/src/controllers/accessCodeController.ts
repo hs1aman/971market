@@ -1,6 +1,8 @@
 // src/controllers/accessCodeController.ts
 import { Request, Response } from 'express';
+import mongoose from 'mongoose';
 import AccessCode from '../models/AccessCode';
+import FreeCode from '../models/FreeCode';
 import User from '../models/User';
 import { DeviceValidator } from '../utils/deviceValidator';
 import { generateAccessCode } from '../utils/auth';
@@ -118,6 +120,61 @@ export const generateCodes = async (req: Request, res: Response) => {
   } catch (error) {
     console.error('Generate codes error:', error);
     res.status(500).json({ error: 'Failed to generate codes' });
+  }
+};
+
+export const useFreeCode = async (req: Request, res: Response) => {
+  try {
+    const userId = req.userId;
+    const { code } = req.body;
+
+    if (!userId) {
+      return res.status(401).json({ error: 'User not authenticated' });
+    }
+
+    if (!code) {
+      return res.status(400).json({ error: 'Code is required' });
+    }
+
+    // Find the free code
+    const freeCode = await FreeCode.findOne({ code: code.toUpperCase() });
+
+    if (!freeCode) {
+      return res.status(404).json({ error: 'Invalid free code' });
+    }
+
+    // Check if already used
+    if (freeCode.isUsed) {
+      return res.status(400).json({ error: 'This code has already been used' });
+    }
+
+    // Check if expired
+    if (freeCode.expiresAt < new Date()) {
+      return res.status(400).json({ error: 'This code has expired' });
+    }
+
+    // Mark as used
+    freeCode.isUsed = true;
+    freeCode.usedBy = new mongoose.Types.ObjectId(userId);
+    freeCode.usedAt = new Date();
+    await freeCode.save();
+
+    // Update user to allow unlimited ads for today
+    const user = await User.findById(userId);
+    if (user) {
+      user.unlimitedAdsUntil = new Date();
+      user.unlimitedAdsUntil.setHours(23, 59, 59, 999);
+      await user.save();
+    }
+
+    res.json({
+      success: true,
+      message: 'Free code activated successfully. You can post unlimited ads today!',
+      expiresAt: user?.unlimitedAdsUntil,
+    });
+  } catch (error) {
+    console.error('Use free code error:', error);
+    res.status(500).json({ error: 'Failed to use free code' });
   }
 };
 

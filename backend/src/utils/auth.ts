@@ -1,12 +1,14 @@
 // src/utils/auth.ts
-import jwt from 'jsonwebtoken';
+import jwt, { SignOptions, Secret } from 'jsonwebtoken';
 
 export const generateToken = (userId: string, phone: string): string => {
-  return jwt.sign(
-    { userId, phone },
-    process.env.JWT_SECRET || 'secret',
-    { expiresIn: process.env.JWT_EXPIRY || '7d' }
-  );
+  const secret: Secret = process.env.JWT_SECRET || 'secret';
+  const expiresIn = process.env.JWT_EXPIRY || '7d';
+  const options: SignOptions = {
+    expiresIn: expiresIn as any,
+  };
+
+  return jwt.sign({ userId, phone }, secret, options);
 };
 
 export const generateOTP = (): string => {

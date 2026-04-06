@@ -24,7 +24,7 @@ export class DeviceFingerprint {
         language: navigator.language,
         platform: navigator.platform,
         hardwareConcurrency: navigator.hardwareConcurrency,
-        deviceMemory: (navigator as any).deviceMemory,
+        deviceMemory: (navigator as unknown as { deviceMemory?: number }).deviceMemory,
         maxTouchPoints: navigator.maxTouchPoints,
         vendor: navigator.vendor,
         canvasHash: canvasHash.substring(0, 50),

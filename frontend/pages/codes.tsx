@@ -1,7 +1,8 @@
 // pages/codes.tsx
-import React, { useState } from 'react';
+import React from 'react';
 import Head from 'next/head';
 import Link from 'next/link';
+import Image from 'next/image';
 import { FaTrophy, FaStar, FaCheck, FaLightbulb } from 'react-icons/fa';
 
 interface Testimonial {
@@ -107,10 +108,7 @@ const packages = [
 ];
 
 export default function CodesPage() {
-  const [selectedPhone, setSelectedPhone] = useState<string | null>(null);
-
   const handleCallWhatsApp = (phone: string) => {
-    setSelectedPhone(phone);
     setTimeout(() => {
       window.location.href = `https://wa.me/${phone.replace('+', '')}?text=السلام عليكم، أريد شراء كود 971 Market`;
     }, 200);
@@ -138,7 +136,7 @@ export default function CodesPage() {
         <nav className="sticky top-0 bg-white shadow-md z-50">
           <div className="container mx-auto px-4 py-4 flex justify-between items-center">
             <Link href="/" className="flex items-center gap-2">
-              <img src="/favicon.svg" alt="Logo" className="w-8 h-8" />
+              <Image src="/favicon.svg" alt="Logo" width={32} height={32} />
               <h1 className="text-xl font-bold text-red-600">971 Market</h1>
             </Link>
             <div className="flex gap-6">
@@ -284,7 +282,7 @@ export default function CodesPage() {
                   </div>
 
                   <p className="text-gray-700 mb-4 leading-relaxed italic">
-                    "{testimonial.text}"
+                    &quot;{testimonial.text}&quot;
                   </p>
 
                   <button

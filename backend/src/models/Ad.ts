@@ -4,6 +4,7 @@ import mongoose, { Document, Schema } from 'mongoose';
 export interface IAd extends Document {
   title: string;
   description: string;
+  category?: string;
   price?: number;
   priceOnRequest: boolean;
   location: string;
@@ -13,6 +14,9 @@ export interface IAd extends Document {
   userId: mongoose.Types.ObjectId;
   isApproved: boolean;
   isActive: boolean;
+  isFeatured: boolean;
+  rating: number;
+  ratingCount: number;
   viewCount: number;
   createdAt: Date;
   updatedAt: Date;
@@ -30,6 +34,10 @@ const AdSchema = new Schema<IAd>(
       type: String,
       required: true,
       maxlength: 5000,
+    },
+    category: {
+      type: String,
+      enum: ['سيارات', 'عقارات', 'إلكترونيات', 'ملابس', 'خدمات'],
     },
     price: {
       type: Number,
@@ -68,6 +76,20 @@ const AdSchema = new Schema<IAd>(
     isActive: {
       type: Boolean,
       default: true,
+    },
+    isFeatured: {
+      type: Boolean,
+      default: false,
+    },
+    rating: {
+      type: Number,
+      default: 0,
+      min: 0,
+      max: 5,
+    },
+    ratingCount: {
+      type: Number,
+      default: 0,
     },
     viewCount: {
       type: Number,

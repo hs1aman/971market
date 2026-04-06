@@ -2,6 +2,7 @@
 import React, { useState } from 'react';
 import Head from 'next/head';
 import Link from 'next/link';
+import Image from 'next/image';
 import { FaPhone, FaWhatsapp, FaEnvelope, FaClock } from 'react-icons/fa';
 import toast from 'react-hot-toast';
 
@@ -63,7 +64,7 @@ export default function ContactPage() {
         <nav className="sticky top-0 bg-white shadow-md z-50">
           <div className="container mx-auto px-4 py-4 flex justify-between items-center">
             <Link href="/" className="flex items-center gap-2">
-              <img src="/favicon.svg" alt="Logo" className="w-8 h-8" />
+              <Image src="/favicon.svg" alt="Logo" width={32} height={32} />
               <h1 className="text-xl font-bold text-red-600">971 Market</h1>
             </Link>
             <div className="flex gap-6">

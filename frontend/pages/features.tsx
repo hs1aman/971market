@@ -2,12 +2,12 @@
 import React from 'react';
 import Head from 'next/head';
 import Link from 'next/link';
+import Image from 'next/image';
 import {
   FaLightbulb,
   FaRocket,
   FaLock,
   FaPhone,
-  FaImages,
   FaShoppingCart,
   FaMobile,
   FaSearch,
@@ -92,7 +92,7 @@ export default function FeaturesPage() {
         <nav className="sticky top-0 bg-white shadow-md z-50">
           <div className="container mx-auto px-4 py-4 flex justify-between items-center">
             <Link href="/" className="flex items-center gap-2">
-              <img src="/favicon.svg" alt="Logo" className="w-8 h-8" />
+              <Image src="/favicon.svg" alt="Logo" width={32} height={32} />
               <h1 className="text-xl font-bold text-red-600">971 Market</h1>
             </Link>
             <div className="flex gap-6">
@@ -218,7 +218,7 @@ export default function FeaturesPage() {
                   </div>
                 </div>
                 <div className="flex gap-1 mb-3">⭐⭐⭐⭐⭐</div>
-                <p className="text-gray-700 italic">"بعت 5 سيارات في أسبوع واحد بفضل المنصة!"</p>
+                <p className="text-gray-700 italic">&quot;بعت 5 سيارات في أسبوع واحد بفضل المنصة!&quot;</p>
               </div>
 
               <div className="card">
@@ -230,7 +230,7 @@ export default function FeaturesPage() {
                   </div>
                 </div>
                 <div className="flex gap-1 mb-3">⭐⭐⭐⭐⭐</div>
-                <p className="text-gray-700 italic">"دخلت لي 15 طلب في يوم واحد!"</p>
+                <p className="text-gray-700 italic">&quot;دخلت لي 15 طلب في يوم واحد!&quot;</p>
               </div>
 
               <div className="card">
@@ -242,7 +242,7 @@ export default function FeaturesPage() {
                   </div>
                 </div>
                 <div className="flex gap-1 mb-3">⭐⭐⭐⭐⭐</div>
-                <p className="text-gray-700 italic">"المبيعات تضاعفت بشكل غير متوقع!"</p>
+                <p className="text-gray-700 italic">&quot;المبيعات تضاعفت بشكل غير متوقع!&quot;</p>
               </div>
             </div>
             <div className="text-center mt-12">

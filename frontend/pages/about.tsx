@@ -2,7 +2,7 @@
 import React from 'react';
 import Head from 'next/head';
 import Link from 'next/link';
-import { FaPhone, FaWhatsapp } from 'react-icons/fa';
+import Image from 'next/image';
 
 const SUPPORT_PHONE = process.env.NEXT_PUBLIC_SUPPORT_PHONE || '+971501234567';
 const WHATSAPP_PHONE = process.env.NEXT_PUBLIC_SUPPORT_WHATSAPP || '971501234567';
@@ -29,7 +29,7 @@ export default function AboutPage() {
         <nav className="sticky top-0 bg-white shadow-md z-50">
           <div className="container mx-auto px-4 py-4 flex justify-between items-center">
             <Link href="/" className="flex items-center gap-2">
-              <img src="/favicon.svg" alt="Logo" className="w-8 h-8" />
+              <Image src="/favicon.svg" alt="Logo" width={32} height={32} />
               <h1 className="text-xl font-bold text-red-600">971 Market</h1>
             </Link>
             <div className="flex gap-6">

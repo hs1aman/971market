@@ -7,8 +7,12 @@ export interface IUser extends Document {
   ipAddress: string;
   isActive: boolean;
   isBlocked: boolean;
+  isAdmin: boolean;
+  isVerified: boolean;
   accessCodeUsed: boolean;
   accessCodeExpiresAt?: Date;
+  unlimitedAdsUntil?: Date;
+  favoriteAds: mongoose.Types.ObjectId[];
   createdAt: Date;
   updatedAt: Date;
 }
@@ -37,6 +41,14 @@ const UserSchema = new Schema<IUser>(
       type: Boolean,
       default: false,
     },
+    isAdmin: {
+      type: Boolean,
+      default: false,
+    },
+    isVerified: {
+      type: Boolean,
+      default: true,
+    },
     accessCodeUsed: {
       type: Boolean,
       default: false,
@@ -44,6 +56,13 @@ const UserSchema = new Schema<IUser>(
     accessCodeExpiresAt: {
       type: Date,
     },
+    unlimitedAdsUntil: {
+      type: Date,
+    },
+    favoriteAds: [{
+      type: Schema.Types.ObjectId,
+      ref: 'Ad',
+    }],
   },
   { timestamps: true }
 );

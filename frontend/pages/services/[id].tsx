@@ -4,7 +4,14 @@ import { useRouter } from 'next/router';
 import Link from 'next/link';
 import { FaPhone, FaWhatsapp, FaArrowRight } from 'react-icons/fa';
 
-const serviceDetails: Record<string, any> = {
+interface ServiceDetail {
+  title: string;
+  description: string;
+  features: string[];
+  how: string[];
+}
+
+const serviceDetails: Record<string, ServiceDetail> = {
   'web-development': {
     title: 'تصميم وبرمجة مواقع',
     description: 'نقدم خدمات تصميم وبرمجة مواقع احترافية وحديثة',

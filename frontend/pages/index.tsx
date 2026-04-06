@@ -2,18 +2,22 @@
 import React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { FaPhone, FaWhatsapp, FaBullhorn, FaServicestack, FaStar } from 'react-icons/fa';
+import { FaPhone, FaWhatsapp, FaBullhorn, FaServicestack } from 'react-icons/fa';
+import { useLanguage } from '../lib/LanguageContext';
 
 export default function Home() {
+  const { language, setLanguage } = useLanguage();
   return (
     <div dir="rtl">
       {/* Logo Section */}
       <section className="bg-gradient-to-r from-slate-50 to-blue-50 py-12 border-b-2 border-red-600">
         <div className="container mx-auto px-4 flex items-center justify-center gap-6">
           <div className="w-24 h-24 flex items-center justify-center">
-            <img 
+            <Image 
               src="/favicon.svg" 
               alt="971 Market Logo" 
+              width={96}
+              height={96}
               className="w-full h-full object-contain"
               title="شعار 971 Market - منصة الإعلانات الأولى في الإمارات"
             />
@@ -33,7 +37,7 @@ export default function Home() {
       <nav className="sticky top-0 bg-white shadow-md z-50">
         <div className="container mx-auto px-4 py-4 flex justify-between items-center">
           <Link href="/" className="flex items-center gap-2">
-            <img src="/favicon.svg" alt="Logo" className="w-8 h-8" />
+            <Image src="/favicon.svg" alt="Logo" width={32} height={32} />
             <h1 className="text-xl font-bold text-red-600">971 Market</h1>
           </Link>
           <div className="flex gap-6 items-center">
@@ -46,6 +50,14 @@ export default function Home() {
             <Link href="/services" className="text-gray-700 hover:text-red-600 text-sm">
               الخدمات
             </Link>
+            <select
+              value={language}
+              onChange={(e) => setLanguage(e.target.value as 'ar' | 'en')}
+              className="text-sm border rounded px-2 py-1"
+            >
+              <option value="ar">العربية</option>
+              <option value="en">English</option>
+            </select>
             <Link href="/features" className="text-gray-700 hover:text-red-600 text-sm">
               المميزات
             </Link>
@@ -126,7 +138,7 @@ export default function Home() {
                 </div>
               </div>
               <div className="flex gap-1 mb-3">⭐⭐⭐⭐⭐</div>
-              <p className="text-gray-700 italic">"بعت 5 سيارات في أسبوع واحد بفضل المنصة!"</p>
+              <p className="text-gray-700 italic">&quot;بعت 5 سيارات في أسبوع واحد بفضل المنصة!&quot;</p>
             </div>
             <div className="card hover:shadow-lg transition">
               <div className="flex items-center gap-3 mb-4">
@@ -137,7 +149,7 @@ export default function Home() {
                 </div>
               </div>
               <div className="flex gap-1 mb-3">⭐⭐⭐⭐⭐</div>
-              <p className="text-gray-700 italic">"دخلت لي 15 طلب في يوم واحد بعد نشر إعلاني!"</p>
+              <p className="text-gray-700 italic">&quot;دخلت لي 15 طلب في يوم واحد بعد نشر إعلاني!&quot;</p>
             </div>
             <div className="card hover:shadow-lg transition">
               <div className="flex items-center gap-3 mb-4">
@@ -148,7 +160,7 @@ export default function Home() {
                 </div>
               </div>
               <div className="flex gap-1 mb-3">⭐⭐⭐⭐⭐</div>
-              <p className="text-gray-700 italic">"المنصة سهلة جداً والمبيعات تضاعفت بنسبة 100%!"</p>
+              <p className="text-gray-700 italic">&quot;المنصة سهلة جداً والمبيعات تضاعفت بنسبة 100%!&quot;</p>
             </div>
           </div>
           <div className="text-center mt-12">

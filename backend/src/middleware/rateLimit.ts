@@ -1,7 +1,5 @@
 // src/middleware/rateLimit.ts
 import rateLimit from 'express-rate-limit';
-import RedisStore from 'rate-limit-redis';
-import redis from 'redis';
 
 // In-memory store for rate limiting (use Redis in production)
 const createLimiter = (

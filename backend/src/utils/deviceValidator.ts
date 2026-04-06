@@ -58,7 +58,7 @@ export class DeviceValidator {
   }
 
   static async logActivity(
-    type: 'login' | 'ad_created' | 'ad_deleted' | 'code_used' | 'suspicious' | 'access_denied',
+    type: 'login' | 'ad_created' | 'ad_deleted' | 'code_used' | 'suspicious' | 'access_denied' | 'admin_created',
     userId: string | undefined,
     ipAddress: string,
     deviceFingerprint: string,

@@ -31,10 +31,11 @@ export default function LoginPage() {
         localStorage.setItem('authToken', response.data.token);
         localStorage.setItem('phone', response.data.user.phone);
         toast.success('تم تسجيل الدخول بنجاح');
-        router.push('/dashboard');
+        router.push('/ads');
       }
-    } catch (error: any) {
-      toast.error(error.response?.data?.error || 'خطأ في تسجيل الدخول');
+    } catch (error) {
+      const message = error instanceof Error ? error.message : 'خطأ في تسجيل الدخول';
+      toast.error(message);
     } finally {
       setLoading(false);
     }
